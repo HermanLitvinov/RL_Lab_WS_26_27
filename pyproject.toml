@@ -1,0 +1,24 @@
+[project]
+name = "rl-lab-ws-26-27"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Mykola Nohach", email = "Mykola.Nohach@edu.ruhr-uni-bochum.de" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "gymnasium>=1.4.0",
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "stormpy>=1.14.0",
+    "verigym>=0.1.0",
+]
+
+[project.scripts]
+rl-lab-ws-26-27 = "rl_lab_ws_26_27:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
