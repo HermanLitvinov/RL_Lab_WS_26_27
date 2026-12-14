@@ -133,9 +133,23 @@ The notebook keeps results in the in-memory `results` list and prints them durin
 
 Saved notebook output may be from an earlier configuration. Re-run the main experiment loop to regenerate results for the current settings.
 
-## Optional dataset cell
+## Future features / TODOs
 
-The final notebook cell is an unfinished optional experiment for generating a dataset from random starts and building a model from that dataset.
+Prioritized work:
 
-It references `verigym_env` and `abstraction_mapper`, which are not created by the preceding cells. Skip this cell unless those variables are defined or the cell is adapted for the current workflow.
-```
+1. **Compare against a PPO domain baseline.** Train and evaluate a PPO policy on the same `LunarLander-v3` domain, then compare its mean return and variance with the abstraction-derived policies using identical seeds and evaluation budgets.
+
+2. **Test different mappings and find the most reasonable ones.** Compare alternative state mappings, binning strategies, and granularity choices. Evaluate which mappings preserve useful distinctions while remaining compact enough to learn reliably.
+
+3. **Compare state coverage with the same simulation budget.** Measure how much of the abstract state space each exploration strategy covers when given the same budget. Raw coverage should not be treated as automatically good: coverage of predefined unsafe or otherwise undesirable states is not necessarily useful, so assess whether the covered states are reasonable and relevant.
+
+4. **Develop a measure for a good abstraction.** A candidate metric is the brute-force unsafe-trajectory rate:
+   - Generate trajectories in the abstract model and the real environment.
+   - Calculate the percentage of trajectories that contain a state with a predefined unsafe label.
+   - Compare the two rates, ideally using the absolute difference between them.
+   - A smaller difference indicates that the abstraction preserves unsafe-event behavior more accurately.
+
+5. **Extend the existing `envwrappers` scaffold.** [`DomainRandomizationWrapper`](src/rl_lab_ws_26_27/utils/envwrappers.py) currently randomizes gravity, wind, turbulence, and wind enablement at reset. Future work should:
+   - Add step-level perturbations so domain parameters can change during an episode.
+   - Add recurrent context so policies can observe or retain information about the current domain parameters.
+   - Evaluate policies across randomized domain variants to strengthen evidence of Sim2Real policy robustness.
