@@ -68,10 +68,31 @@ def train_baseline(
         callback=callback,
     )
 
-    model_path.mkdir(parents=True, exist_ok=True)
+# create only the parent folder, not ppo_lunarlander.zip as the name of the folder so model.save() doesn`t fail`
+    model_path.parent.mkdir(parents=True, exist_ok=True) 
+    
     model.save(model_path)
     return model, callback
 
-def plot_training_performance(rewards: list[float]) -> None: # ToDo
-    pass
+def plot_training_performance(rewards: list[float], window: int=50, 
+                              save_path: str | Path | None = None) -> None: # ToDo
+    if not rewards:
+        print("no training rewards to plot (model was loaded but not trained)")
+        return
+    r = np.asarray(rewards, dtype=float)
+    plt.figure(figsize=(7,3))
+    plt.plot(r, alpha=0.25, label="episode return")
+    if len(r) >= window:
+        smooth = np.convolve(r, np.ones(window) / window, mode="valid")
+        plt.plot(np.arange(window - 1, len(r)), smooth, label=f"mean of last {window}")
+    plt.axhline(200, ls="--", c="gray", lw=1, label="solved (200)")
+    plt.xlabel("training episode"); plt.ylabel("return"); plt.title("PPO learning curve")
+    plt.legend(); plt.tight_layout()
+    if save_path:
+        plt.savefig(save_path, dpi=120)
+    plt.show()  # renders inline in Jupyter; no-op on a non-interactive backend
+    plt.close()
+
+
+model, callback = train_baseline()
 
