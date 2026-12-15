@@ -1,0 +1,8 @@
+services:
+  lab:
+    build: .
+    image: rl-lab-ws-26-27
+    ports:
+      - "127.0.0.1:8888:8888"   # Jupyter, only reachable from this machine
+    volumes:
+      - .:/app                  # live-edit the repo from Windows

@@ -9,9 +9,12 @@ authors = [
 requires-python = ">=3.13"
 dependencies = [
     "gymnasium>=1.4.0",
+    "imageio>=2.38.2",
+    "imageio-ffmpeg>=0.8.2",
     "ipykernel>=7.4.0",
     "matplotlib>=3.11.2",
     "numpy>=2.5.5",
+    "stable-baselines3>=2.9.2",
     "stormpy>=1.14.0",
     "verigym>=0.1.0",
 ]
