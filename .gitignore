@@ -31,3 +31,9 @@ tensorboard/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Playground notebooks
+tmp?.ipynb
+
+# Visualizations
+visuals/*
